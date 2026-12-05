@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUAI'S KITCHEN — Charcoal Al Faham, Arabian Cuisine & Cozy Dining | Kuthuparamba</title>
+  <meta name="description" content="Opposite Kuthuparamba Stadium, LUAI'S KITCHEN is Kuthuparamba's favorite spot for charcoal-grilled Al Faham, saffron Mandi, Loaded Fries, Momos, and Biryani. Rated 4.2/5 across 225+ Google reviews. Open daily 9:00 AM – 12:30 AM." />
+  <meta name="keywords" content="Luai's Kitchen, Al Faham Kuthuparamba, Arabian cuisine Thalassery, restaurant opposite Kuthuparamba stadium, Loaded Fries, Chicken Mandi, Biryani Kuthuparamba" />
+  <meta name="author" content="LUAI'S KITCHEN" />
+  <meta property="og:title" content="LUAI'S KITCHEN — Charcoal Al Faham & Arabian Dining in Kuthuparamba" />
+  <meta property="og:description" content="Freshly cooked to order. Rated 4.2/5 on Google. Opposite Kuthuparamba Stadium — Dine-in, Delivery & Curbside Pickup till 12:30 AM." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:image" content="assets/hero-alfaham.png" />
+
+  <!-- Local SEO JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "LUAI'S KITCHEN",
+    "description": "Kuthuparamba's premier destination for freshly cooked charcoal Al Faham, Arabian Mandi, Biryani, Loaded Fries, Momos, and Shawarma in an airy, cozy stadium-side setting.",
+    "image": "assets/hero-alfaham.png",
+    "telephone": "+91-96054-08409",
+    "priceRange": "₹₹ (₹200–₹400 per person)",
+    "servesCuisine": ["Arabian", "Malabar", "Biryani", "Charcoal Grill", "Fast Food"],
+    "hasMap": "https://maps.app.goo.gl/4aXUbuWmMUsczyHe6",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Opposite Municipal Stadium, RHJ8+G48",
+      "addressLocality": "Kuthuparamba",
+      "addressRegion": "Kerala",
+      "postalCode": "670643",
+      "addressCountry": "IN"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "09:00",
+        "closes": "00:30"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.2",
+      "reviewCount": "227",
+      "bestRating": "5"
+    },
+    "acceptsReservations": "True",
+    "menu": "menu.html"
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍗</text></svg>" />
+</head>
+<body>
+
+  <!-- Fixed 60fps Ambient 3D WebGL Layer -->
+  <canvas id="ambient-webgl" aria-hidden="true"></canvas>
+
+  <!-- ============================
+       SECTION 1: NAVBAR
+       ============================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="#home" class="nav-logo" aria-label="LUAI'S KITCHEN Home">LUAI'S <span>KITCHEN</span></a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="#vibe">Vibe</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tel:+919605408409" class="nav-phone" aria-label="Call us">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          <span>+91 96054 08409</span>
+        </a>
+        <a href="menu.html" class="btn-order" id="nav-order-btn">Order Now</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+    <a href="#home">Home</a>
+    <a href="menu.html">Full Menu</a>
+    <a href="#vibe">The Vibe</a>
+    <a href="#reserve">Book a Table</a>
+    <a href="#contact">Visit & Hours</a>
+    <a href="https://maps.app.goo.gl/4aXUbuWmMUsczyHe6" target="_blank" rel="noopener noreferrer">Google Maps Directions ↗</a>
+    <a href="tel:+919605408409" class="btn-order" style="margin-top: auto;">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="18" height="18">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+      </svg>
+      Call to Order
+    </a>
+  </div>
+
+
+  <!-- ============================
+       SECTION 2: HERO
+       ============================ -->
+  <section class="hero" id="home" data-warmth="1.0">
+    <div class="hero-bg">
+      <img src="assets/hero-alfaham.png" alt="Charcoal-kissed Al Faham chicken glowing over embers at LUAI'S KITCHEN" loading="eager" />
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge reveal">
+          Opposite Kuthuparamba Stadium · Charcoal &amp; Spice
+        </div>
+
+        <h1 class="hero-title reveal reveal-delay-1">
+          The Taste You <span class="accent">Wait For.</span><br />
+          The Vibe You <span class="accent">Stay For.</span>
+        </h1>
+
+        <p class="hero-subtitle reveal reveal-delay-2">
+          Slow-marinated Al Faham blistered over live charcoal, saffron-scented Mandi, and crisp Loaded Fries — cooked strictly fresh to order in Kuthuparamba's brightest, coziest stadium-side dining room.
+        </p>
+
+        <div class="hero-ctas reveal reveal-delay-3">
+          <a href="menu.html" class="btn-primary" id="hero-explore-btn">
+            Explore Full Menu
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a href="#reserve" class="btn-ghost" id="hero-book-btn">
+            Reserve / WhatsApp Order
+          </a>
+        </div>
+
+        <div class="hero-meta reveal reveal-delay-4">
+          <span>₹200–₹400 per person</span>
+          <span class="meta-dot">•</span>
+          <span>Dine-In · Delivery · Curbside</span>
+          <span class="meta-dot">•</span>
+          <a href="https://maps.app.goo.gl/4aXUbuWmMUsczyHe6" target="_blank" rel="noopener noreferrer" class="hero-map-link">
+            Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-proof">
+      <div class="container">
+        <a href="https://maps.app.goo.gl/4aXUbuWmMUsczyHe6" target="_blank" rel="noopener noreferrer" class="proof-item proof-link">
+          <span class="stars">★★★★☆</span>
+          <span><strong>4.2/5</strong> Google Rating · 225+ Reviews</span>
+        </a>
+        <div class="proof-divider"></div>
+        <div class="proof-item">Best Charcoal Al Faham &amp; Loaded Fries in Kuthuparamba</div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">Open Daily · 9:00 AM – 12:30 AM</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       SECTION 3: ABOUT US
+       ============================ -->
+  <section class="about" id="vibe" data-warmth="0.45">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image reveal">
+          <img src="assets/about-ambiance.png" alt="Bright, airy seating and warm evening lights at LUAI'S KITCHEN Kuthuparamba" loading="lazy" />
+          <div class="about-image-caption">
+            <span class="caption-tag">Opposite Municipal Stadium</span>
+            <span class="caption-sub">Bright, airy seating &amp; free parking</span>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-label reveal">The Luai's Experience</span>
+          <h2 class="section-heading reveal reveal-delay-1">Crafted Over Charcoal.<br />Served With Warmth.</h2>
+          <p class="about-copy reveal reveal-delay-2">
+            At LUAI'S KITCHEN, great flavor refuses shortcuts. Every whole chicken is rested for hours in aromatic cardamom, pepper, and garlic before meeting glowing embers only when your order lands. Step inside our bright, airy dining hall opposite the Kuthuparamba Stadium — designed for unhurried family dinners, late-night cravings, and spotless kitchen transparency.
+          </p>
+
+          <div class="about-features reveal reveal-delay-3">
+            <div class="about-feature">
+              <span class="about-feature-icon">🔥</span>
+              <span class="about-feature-title">Made Fresh to Order</span>
+            </div>
+            <div class="about-feature">
+              <span class="about-feature-icon">✨</span>
+              <span class="about-feature-title">Bright &amp; Airy Dining</span>
+            </div>
+            <div class="about-feature">
+              <span class="about-feature-icon">🚗</span>
+              <span class="about-feature-title">Free Stadium Parking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       SECTION 4: MENU HIGHLIGHTS
+       ============================ -->
+  <section class="menu-section" id="menu" data-warmth="0.92">
+    <div class="container">
+      <div class="menu-header">
+        <span class="section-label reveal">Curated Signatures</span>
+        <h2 class="section-heading reveal reveal-delay-1">From Live Coals to Sweet Saffron</h2>
+        <p class="section-subheading reveal reveal-delay-2">
+          House-favorite Arabian grills, Thalassery-inspired biryanis, and cult-favorite street snacks — priced honestly for every table.
+        </p>
+      </div>
+
+      <div class="menu-grid stagger-children">
+        <a href="menu.html?category=signature" class="menu-card tilt-card reveal">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <div class="menu-card-image">
+            <img src="assets/menu-alfaham.png" alt="Signature Al Faham grilled chicken with Arabian rice" loading="lazy" />
+            <span class="card-dietary non-veg" title="Non-Vegetarian"><i></i> Non-Veg</span>
+            <span class="card-badge-float">★ Bestseller</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3 class="menu-card-title">The Signature Al Faham</h3>
+              <span class="menu-card-price">From ₹150</span>
+            </div>
+            <p class="menu-card-desc">Smoky, blistered skin and tender spiced meat kissed by charcoal, plated with fragrant Arabian rice &amp; house toum.</p>
+            <span class="menu-card-link">Explore Grills →</span>
+          </div>
+        </a>
+
+        <a href="menu.html?category=arabian" class="menu-card tilt-card reveal">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <div class="menu-card-image">
+            <img src="assets/menu-arabian.png" alt="Arabian Mandi rice with slow-cooked tender meat" loading="lazy" />
+            <span class="card-dietary non-veg" title="Non-Vegetarian"><i></i> Non-Veg</span>
+            <span class="card-badge-float">Chef's Special</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3 class="menu-card-title">Mandi &amp; Biryani</h3>
+              <span class="menu-card-price">From ₹120</span>
+            </div>
+            <p class="menu-card-desc">Long-grain saffron basmati steamed over tender chicken, beef, or coastal fish — pure comfort on a platter.</p>
+            <span class="menu-card-link">Explore Rice &amp; Mandi →</span>
+          </div>
+        </a>
+
+        <a href="menu.html?category=snacks" class="menu-card tilt-card reveal">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <div class="menu-card-image">
+            <img src="assets/menu-wraps.png" alt="Shawarma wraps, loaded fries and momos" loading="lazy" />
+            <span class="card-dietary veg-nonveg" title="Veg & Non-Veg Options">Veg &amp; Non-Veg</span>
+            <span class="card-badge-float">♥ Crowd Fav</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3 class="menu-card-title">Loaded Fries, Shawarma &amp; Momos</h3>
+              <span class="menu-card-price">From ₹60</span>
+            </div>
+            <p class="menu-card-desc">Melted-cheese loaded fries, rumali chicken shawarmas, and steamed or crisp-fried momos with fiery chutney.</p>
+            <span class="menu-card-link">Explore Wraps &amp; Snacks →</span>
+          </div>
+        </a>
+
+        <a href="menu.html?category=desserts" class="menu-card tilt-card reveal">
+          <div class="tilt-sheen" aria-hidden="true"></div>
+          <div class="menu-card-image">
+            <img src="assets/menu-desserts.png" alt="Crispy golden Kunafa and cardamom Arabian coffee" loading="lazy" />
+            <span class="card-dietary veg" title="Vegetarian"><i></i> Veg</span>
+            <span class="card-badge-float">Sweet Finale</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3 class="menu-card-title">Kunafa &amp; Coffees</h3>
+              <span class="menu-card-price">From ₹50</span>
+            </div>
+            <p class="menu-card-desc">Crisp golden kataifi pastry oozing warm cheese &amp; rose-scented syrup, paired with cardamom Arabian coffee or cold brew.</p>
+            <span class="menu-card-link">Explore Desserts &amp; Drinks →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="menu-cta reveal">
+        <a href="menu.html" class="btn-menu" id="view-menu-btn">
+          View Complete 37-Dish Menu
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       SECTION 5: WHY CHOOSE US
+       ============================ -->
+  <section class="why-section" id="why-us" data-warmth="0.55">
+    <div class="container">
+      <div class="why-header">
+        <span class="section-label reveal">Hospitality First</span>
+        <h2 class="section-heading reveal reveal-delay-1">More Than Just a Kitchen</h2>
+        <p class="section-subheading reveal reveal-delay-2">
+          Why families, students, and late-night foodies across Kuthuparamba &amp; Thalassery make Luai's their ritual.
+        </p>
+      </div>
+
+      <div class="why-grid stagger-children">
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="why-title">Uncompromising Freshness</h3>
+            <p class="why-desc">Every Al Faham and wrap hits the grill only when ordered — never pre-made, never reheated, and prepared in a spotless kitchen.</p>
+          </div>
+        </div>
+
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="why-title">Airy &amp; Welcoming Vibe</h3>
+            <p class="why-desc">Unlike cramped dark diners, enjoy bright open interiors, warm outdoor seating, and attentive service for groups and couples alike.</p>
+          </div>
+        </div>
+
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H18.75M2.25 14.25h1.5m15 0h-1.5m-12 0h12M2.25 14.25v-4.5c0-.621.504-1.125 1.125-1.125h3.75L9 5.25h6l1.875 3.375h3.75c.621 0 1.125.504 1.125 1.125v4.5" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="why-title">Honest ₹200–₹400 Dining</h3>
+            <p class="why-desc">Free parking opposite Kuthuparamba Stadium, fast curbside pickup, and generous portions at neighborhood-friendly prices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       SECTION 6: TESTIMONIALS & GOOGLE REVIEWS
+       ============================ -->
+  <section class="testimonials" id="testimonials" data-warmth="0.65">
+    <div class="container">
+      <div class="testimonials-header">
+        <span class="section-label reveal">225+ Local Ratings · 4.2 ★</span>
+        <h2 class="section-heading reveal reveal-delay-1">Loved Across Kuthuparamba</h2>
+        <p class="section-subheading reveal reveal-delay-2">
+          Real praise from diners who visit for the Al Faham, loaded fries, momos, and bright stadium-side ambiance.
+        </p>
+      </div>
+
+      <div class="testimonials-track-wrapper reveal reveal-delay-3">
+        <div class="testimonials-track" id="testimonials-track">
+          <div class="testimonial-card">
+            <span class="testimonial-quote">"</span>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              "My favorite Al Faham spot in Kuthuparamba. You wait a few minutes while it's grilled fresh to order, and it arrives smoky, hygienic, and completely worth it."
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">A</div>
+              <div>
+                <div class="testimonial-name">Anwar K.</div>
+                <div class="testimonial-label">Google Review · Al Faham</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <span class="testimonial-quote">"</span>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              "Bright, open, and airy seating compared to most dark restaurants in town. Their cheese-loaded chicken fries, momos, and cold coffee never disappoint."
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">R</div>
+              <div>
+                <div class="testimonial-name">Rahul M.</div>
+                <div class="testimonial-label">Google Review · Loaded Fries &amp; Vibe</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <span class="testimonial-quote">"</span>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              "Friendly, attentive staff and super reasonable pricing for families. The outdoor courtyard lights at night make it our go-to hangout opposite the stadium."
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">S</div>
+              <div>
+                <div class="testimonial-name">Sana F.</div>
+                <div class="testimonial-label">Google Review · Family Dining</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <span class="testimonial-quote">"</span>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              "From fragrant biryani and Alfredo pasta to chilled mint lime after a match at the stadium — generous portions and easy free parking right outside."
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">N</div>
+              <div>
+                <div class="testimonial-name">Nihal V.</div>
+                <div class="testimonial-label">Google Review · Biryani &amp; Pasta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonials-dots reveal" id="testimonials-dots"></div>
+
+      <div class="testimonials-google-cta reveal">
+        <a href="https://maps.app.goo.gl/4aXUbuWmMUsczyHe6" target="_blank" rel="noopener noreferrer" class="btn-google-maps">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+          View Reviews &amp; Pin on Google Maps ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       SECTION 7: WHATSAPP RESERVATION & QUICK PRE-ORDER BUILDER
+       ============================ -->
+  <section class="reserve-section" id="reserve" data-warmth="0.88">
+    <div class="container">
+      <div class="reserve-grid">
+        <div class="reserve-intro">
+          <span class="section-label reveal">Zero-Wait Dining</span>
+          <h2 class="section-heading reveal reveal-delay-1" style="color: var(--color-white);">Book Your Table or<br />Pre-Order on WhatsApp</h2>
+          <p class="section-subheading reveal reveal-delay-2" style="color: rgba(255,255,255,0.68);">
+            Because our Al Faham is grilled strictly fresh to order, reserving ahead or sending your WhatsApp pre-order ensures your feast hits the table hot the moment you arrive.
+          </p>
+
+          <div class="reserve-highlights reveal reveal-delay-3">
+            <div class="reserve-highlight-item">
+              <span class="rh-label">Location</span>
+              <span class="rh-value">Opposite Municipal Stadium, Kuthuparamba (RHJ8+G48)</span>
+            </div>
+            <div class="reserve-highlight-item">
+              <span class="rh-label">Open Daily</span>
+              <span class="rh-value">9:00 AM – 12:30 AM (Late Night Friendly)</span>
+            </div>
+            <div class="reserve-highlight-item">
+              <span class="rh-label">Direct Line</span>
+              <a href="tel:+919605408409" class="rh-value accent-link">+91 96054 08409</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="reserve-card reveal reveal-delay-2" id="whatsapp-booking-form" novalidate>
+          <div class="reserve-mode-tabs" role="tablist" aria-label="Booking type">
+            <button type="button" class="mode-tab active" data-mode="Table Reservation" role="tab" aria-selected="true">Reserve a Table</button>
+            <button type="button" class="mode-tab" data-mode="Pickup / Delivery Pre-Order" role="tab" aria-selected="false">Pre-Order Pickup / Delivery</button>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="booking-name">Your Name</label>
+              <input type="text" id="booking-name" placeholder="e.g. Faizal / Family" maxlength="50" />
+            </div>
+            <div class="form-group">
+              <label for="booking-date">Date</label>
+              <input type="date" id="booking-date" />
+            </div>
+          </div>
+
+          <div class="form-group" id="table-options-group">
+            <label>Party Size &amp; Seating</label>
+            <div class="pill-selector" id="guest-pills">
+              <button type="button" class="pill-btn active" data-value="2 Guests">2 Guests</button>
+              <button type="button" class="pill-btn" data-value="4 Guests">4 Guests</button>
+              <button type="button" class="pill-btn" data-value="6 Guests">6 Guests</button>
+              <button type="button" class="pill-btn" data-value="8+ Group">8+ Group</button>
+            </div>
+            <div class="pill-selector" id="seating-pills" style="margin-top: 0.5rem;">
+              <button type="button" class="pill-btn active" data-value="Airy Indoor">Airy Indoor</button>
+              <button type="button" class="pill-btn" data-value="Courtyard Outdoor">Courtyard Outdoor</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <div class="pill-selector" id="time-pills">
+              <button type="button" class="pill-btn" data-value="1:00 PM (Lunch)">1:00 PM</button>
+              <button type="button" class="pill-btn" data-value="6:30 PM (Evening)">6:30 PM</button>
+              <button type="button" class="pill-btn active" data-value="8:30 PM (Dinner)">8:30 PM</button>
+              <button type="button" class="pill-btn" data-value="10:30 PM (Late Night)">10:30 PM</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Optional Signature Pre-Order (Start Grill Early)</label>
+            <div class="dish-chips" id="dish-chips">
+              <label class="dish-chip"><input type="checkbox" value="Al Faham Full (₹480)" /><span>Al Faham Full · ₹480</span></label>
+              <label class="dish-chip"><input type="checkbox" value="Al Faham Half (₹260)" /><span>Al Faham Half · ₹260</span></label>
+              <label class="dish-chip"><input type="checkbox" value="Chicken Mandi (₹200)" /><span>Chicken Mandi · ₹200</span></label>
+              <label class="dish-chip"><input type="checkbox" value="Loaded Fries (₹190)" /><span>Loaded Fries · ₹190</span></label>
+              <label class="dish-chip"><input type="checkbox" value="Chicken Shawarma (₹100)" /><span>Shawarma · ₹100</span></label>
+              <label class="dish-chip"><input type="checkbox" value="Kunafa (₹150)" /><span>Kunafa · ₹150</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="booking-notes">Special Notes (Optional)</label>
+            <input type="text" id="booking-notes" placeholder="e.g. Extra garlic sauce, curbside car pickup, birthday" maxlength="120" />
+          </div>
+
+          <div class="reserve-actions">
+            <button type="submit" class="btn-whatsapp" id="send-whatsapp-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.656.188.328.828 1.375 1.781 2.219 1.219 1.094 2.25 1.438 2.578 1.594.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+              </svg>
+              Confirm via WhatsApp
+            </button>
+            <a href="tel:+919605408409" class="btn-call-alt">Call Instead</a>
+          </div>
+          <p class="reserve-preview" id="whatsapp-preview" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       SECTION 8: FOOTER
+       ============================ -->
+  <footer class="footer" id="contact" data-warmth="0.9">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: Brand -->
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo">LUAI'S <span>KITCHEN</span></a>
+          <p class="footer-tagline">Fresh Flavors. Cozy Vibes. The Best Charcoal Al Faham &amp; Arabian Dining in Kuthuparamba. ₹200–₹400 per person.</p>
+          <div class="footer-social">
+            <a href="https://maps.app.goo.gl/4aXUbuWmMUsczyHe6" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Find us on Google Maps" title="Google Maps">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/919605408409" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Message us on WhatsApp" title="WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.656.188.328.828 1.375 1.781 2.219 1.219 1.094 2.25 1.438 2.578 1.594.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Visit Us -->
+        <div class="footer-info">
+          <h3 class="footer-heading">Visit Us</h3>
+          <p>Opposite Municipal Stadium,<br />RHJ8+G48, Kuthuparamba,<br />Thalassery, Kerala 670643</p>
+          <p style="margin-top: 0.75rem;">
+            <span class="accent-text">Open Daily</span><br />
+            9:00 AM – 12:30 AM<br />
+            <a href="https://maps.app.goo.gl/4aXUbuWmMUsczyHe6" target="_blank" rel="noopener noreferrer" class="footer-directions-link">Get Directions on Google Maps ↗</a>
+          </p>
+        </div>
+
+        <!-- Column 3: Contact & Orders -->
+        <div class="footer-info">
+          <h3 class="footer-heading">Contact &amp; Orders</h3>
+          <p>
+            <a href="tel:+919605408409" class="accent-text">+91 96054 08409</a>
+          </p>
+          <p style="font-size: 0.85rem;">Rated 4.2★ (225+ Google Reviews)</p>
+          <div class="footer-options">
+            <span class="footer-option-tag">Dine-In</span>
+            <span class="footer-option-tag">Delivery</span>
+            <span class="footer-option-tag">Curbside Pickup</span>
+            <span class="footer-option-tag">Free Parking</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 LUAI'S KITCHEN, Kuthuparamba. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Conversion Action Bar -->
+  <div class="mobile-action-bar" role="region" aria-label="Quick actions">
+    <a href="tel:+919605408409" class="mobile-action-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      <span>Call Now</span>
+    </a>
+    <a href="https://maps.app.goo.gl/4aXUbuWmMUsczyHe6" target="_blank" rel="noopener noreferrer" class="mobile-action-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+      <span>Directions</span>
+    </a>
+    <a href="#reserve" class="mobile-action-btn primary">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.656.188.328.828 1.375 1.781 2.219 1.219 1.094 2.25 1.438 2.578 1.594.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- GSAP & ScrollTrigger (60fps Choreography) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="webgl-scene.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
